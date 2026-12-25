@@ -1,0 +1,32 @@
+:root{--ink:#231a2e;--paper:#fff0cf;--berry:#c93560;--berry-d:#8c1f45;--butter:#ffd977;--wood:#8a4f37}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;background:#54303a}
+body{font:700 16px/1.6 ui-rounded,"Trebuchet MS","Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--ink);
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#room{position:fixed;inset:0;image-rendering:pixelated;touch-action:manipulation}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* ارتفاع ثابت كي لا تتحرك الغرفة عند تبدّل الأزرار */
+#panel{position:fixed;inset-inline:0;bottom:0;margin:auto;width:min(100%,440px);
+  height:calc(226px + env(safe-area-inset-bottom));padding:0 14px calc(10px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:12px}
+#say{background:var(--paper);height:72px;padding:0 14px;display:flex;align-items:center;margin:4px;line-height:1.55;
+  box-shadow:0 -4px var(--ink),0 4px var(--ink),4px 0 var(--ink),-4px 0 var(--ink)}
+#lengths,#actions{display:flex;gap:16px;margin:0 4px}
+button{font:inherit;color:var(--ink);border:0;border-radius:0;cursor:pointer;touch-action:manipulation}
+#lengths button,#actions button{flex:1;min-height:44px;padding:2px 8px;background:#e5bf94;
+  box-shadow:0 -4px var(--ink),0 4px var(--ink),4px 0 var(--ink),-4px 0 var(--ink),inset 0 -4px #b98659}
+#lengths button{min-height:40px;white-space:nowrap}
+#lengths .step{flex:0 0 56px}
+#lengths button:disabled{opacity:.55}
+#lengths button[aria-pressed=true]{background:var(--butter);box-shadow:0 -4px var(--ink),0 4px var(--ink),4px 0 var(--ink),-4px 0 var(--ink),inset 0 4px #d99b3d}
+#actions .primary{flex:2;background:var(--berry);color:#fff;
+  box-shadow:0 -4px var(--ink),0 4px var(--ink),4px 0 var(--ink),-4px 0 var(--ink),inset 0 -4px var(--berry-d)}
+#actions button:active{transform:translateY(4px)}
+#extras{display:flex;justify-content:center;gap:4px;margin-top:-6px}
+#extras button{background:none;color:#fff0cf;font-size:14px;min-height:40px;padding:0 9px;white-space:nowrap}
+button:focus-visible{outline:4px solid #fff;outline-offset:4px}
+#extras button:focus-visible{outline-offset:-4px}
+@media (orientation:landscape) and (max-height:520px){
+  #panel{inset-inline:auto 0;left:0;right:auto;width:46%;top:0;bottom:0;margin:auto 0;padding-inline:max(14px,env(safe-area-inset-left))}
+}

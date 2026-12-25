@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Focus Hour</title>
+<meta name="description" content="A pixel study buddy who stays with you until your hour is done.">
+<meta name="theme-color" content="#1f3b45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Focus Hour">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="room" role="img" aria-label="A pixel art room with a girl studying at her desk"></canvas>
+<h1 class="sr">Focus Hour</h1>
+<p class="sr" id="time" role="timer"></p>
+<main id="panel">
+  <p id="say" aria-live="polite"></p>
+  <div id="lengths" role="group" aria-label="Session length">
+    <button data-step="-5" class="step" aria-label="5 minutes less">−5</button>
+    <button data-len="25">25 min</button>
+    <button data-len="60">1 hour</button>
+    <button data-step="5" class="step" aria-label="5 minutes more">+5</button>
+  </div>
+  <div id="actions">
+    <button id="main" class="primary"></button>
+    <button id="second"></button>
+  </div>
+  <div id="extras">
+    <button id="progress">Progress</button>
+    <button id="look">Change look</button>
+    <button id="sound"></button>
+    <button id="install">Install</button>
+  </div>
+</main>
+<script src="room.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
